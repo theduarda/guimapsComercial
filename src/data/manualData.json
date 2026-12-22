@@ -1,0 +1,602 @@
+{
+  "general": [
+    {
+      "id": "COM-QR-001",
+      "shortcut": "/oi",
+      "text": "Olá! Seja muito bem-vindo(a) à Guimaps! ☀️🌴 Me chamo [NOME] e vou te ajudar a aproveitar o melhor de João Pessoa e do litoral paraibano! 💙",
+      "category": "Apresentação",
+      "title": "Apresentação"
+    },
+    {
+      "id": "COM-QR-002",
+      "shortcut": "/confianca",
+      "text": "Somos uma agência de turismo de João Pessoa, com escritório na Rua Presidente Kennedy, 28, em Tambauzinho, e temos avaliação 5 estrelas no Google! ⭐ Avaliações: https://www.google.com/search?q=Guimaps+Jo%C3%A3o+Pessoa 📸 Instagram: https://www.instagram.com/guimapsbr/ Me conta, quais dias você estará por aqui?",
+      "category": "Apresentação",
+      "title": "Confiança e credibilidade"
+    },
+    {
+      "id": "COM-QR-003",
+      "shortcut": "/pessoas",
+      "text": "Que ótimo! Quantos adultos e crianças estarão vindo? Se tiver crianças, me diz as idades para eu calcular certinho. 😊",
+      "category": "Qualificação",
+      "title": "Quantidade de pessoas"
+    },
+    {
+      "id": "COM-QR-004",
+      "shortcut": "/diaslivres",
+      "text": "Vocês terão quantos dias livres para passear, sem contar os dias de chegada e saída, se não der tempo?",
+      "category": "Qualificação",
+      "title": "Dias livres"
+    },
+    {
+      "id": "COM-QR-005",
+      "shortcut": "/hotel",
+      "text": "Já sabem em qual hotel ou bairro vão se hospedar? Assim verifico direitinho a logística do embarque.",
+      "category": "Qualificação",
+      "title": "Hospedagem"
+    },
+    {
+      "id": "COM-QR-006",
+      "shortcut": "/perfil",
+      "text": "Vocês preferem um roteiro de praias tranquilas ou gostam também de aventura e mirantes?",
+      "category": "Qualificação",
+      "title": "Preferências"
+    },
+    {
+      "id": "COM-QR-007",
+      "shortcut": "/combo",
+      "text": "Pelo tempo que vocês terão aqui, vale conhecer mais da Paraíba além das piscinas! Posso te sugerir um combo que encaixe nos dias da viagem? 🌴",
+      "category": "Qualificação",
+      "title": "Sugerir um combo"
+    },
+    {
+      "id": "COM-QR-008",
+      "shortcut": "/video",
+      "text": "Olha só um pouquinho de como é esse passeio! 😍 [ANEXAR VÍDEO REAL VALIDADO]",
+      "category": "Mídia",
+      "title": "Enviar vídeo"
+    },
+    {
+      "id": "COM-QR-009",
+      "shortcut": "/audio",
+      "text": "Vou te mandar um áudio curtinho explicando como funciona, para ficar mais fácil de visualizar o seu roteiro. 😊 [ANEXAR ÁUDIO VALIDADO]",
+      "category": "Mídia",
+      "title": "Enviar áudio"
+    },
+    {
+      "id": "COM-QR-010",
+      "shortcut": "/mare",
+      "text": "As piscinas naturais e Areia Vermelha dependem da maré. Vou conferir os horários disponíveis nas datas da sua viagem para organizar o roteiro da melhor maneira.",
+      "category": "Dúvidas",
+      "title": "Tábua de marés"
+    },
+    {
+      "id": "COM-QR-011",
+      "shortcut": "/embarque",
+      "text": "O ponto de embarque depende do passeio. Me informe sua hospedagem para eu confirmar se haverá busca no hotel ou encontro no local.",
+      "category": "Dúvidas",
+      "title": "Embarque"
+    },
+    {
+      "id": "COM-QR-012",
+      "shortcut": "/orcamento",
+      "text": "[NOME], preparei seu roteiro! 🌴 [DATAS E PASSEIOS] Para [GRUPO], o total fica em R$ [TOTAL]. Inclui [INCLUSÕES]. À parte: [EXTRAS]. Condições: [SINAL/PAGAMENTO/VALIDADE]. Podemos seguir com a reserva?",
+      "category": "Fechamento",
+      "title": "Enviar orçamento"
+    },
+    {
+      "id": "COM-QR-013",
+      "shortcut": "/reservar",
+      "text": "Perfeito! 😊 Vou confirmar os dados e as condições da sua reserva. Pode me informar o nome do responsável?",
+      "category": "Fechamento",
+      "title": "Iniciar reserva"
+    },
+    {
+      "id": "COM-QR-014",
+      "shortcut": "/pagamento",
+      "text": "Segue seu link oficial de pagamento: [LINK]. O valor é R$ [VALOR] e [CONDIÇÕES]. Assim que o pagamento e a reserva forem confirmados, te oriento sobre o voucher e os próximos passos.",
+      "category": "Fechamento",
+      "title": "Pagamento"
+    },
+    {
+      "id": "COM-QR-015",
+      "shortcut": "/confirmado",
+      "text": "[NOME], sua reserva foi confirmada! 🧡 Segue o voucher [LINK/ANEXO] com os dados do passeio. Confira as datas, os participantes e as orientações de embarque.",
+      "category": "Fechamento",
+      "title": "Reserva confirmada"
+    },
+    {
+      "id": "COM-QR-016",
+      "shortcut": "/caro",
+      "text": "Entendo! Quero te ajudar a aproveitar bem a viagem dentro do seu orçamento. Posso ajustar o roteiro e te apresentar uma alternativa com os passeios que mais combinam com vocês?",
+      "category": "Objeções",
+      "title": "Objeção de preço"
+    },
+    {
+      "id": "COM-QR-017",
+      "shortcut": "/pensar",
+      "text": "Claro, fique à vontade! 😊 Ficou alguma dúvida sobre o roteiro, o que está incluído ou os valores?",
+      "category": "Objeções",
+      "title": "Cliente vai pensar"
+    },
+    {
+      "id": "COM-QR-018",
+      "shortcut": "/seguir1",
+      "text": "Oi, [NOME]! Tudo bem? Lembrei do roteiro que montamos para vocês. Quer que eu confira novamente as opções para [DATAS]?",
+      "category": "Follow-up",
+      "title": "Primeiro follow-up"
+    },
+    {
+      "id": "COM-QR-019",
+      "shortcut": "/seguir2",
+      "text": "[NOME], ainda posso te ajudar a organizar o passeio de [DESTINO]. Se preferir, posso ajustar a sugestão ao tempo e orçamento de vocês.",
+      "category": "Follow-up",
+      "title": "Segundo follow-up"
+    },
+    {
+      "id": "COM-QR-020",
+      "shortcut": "/encerrar",
+      "text": "Vou deixar nosso contato à disposição para quando vocês decidirem. Será um prazer receber vocês em João Pessoa! 🧡",
+      "category": "Follow-up",
+      "title": "Encerrar atendimento"
+    },
+    {
+      "id": "COM-QR-021",
+      "shortcut": "/catalogo",
+      "text": "Aqui estão nossos passeios e experiências em João Pessoa: https://www.guimaps.com.br/joao-pessoa/passeios. Me diga quantos dias terá livres para eu sugerir o melhor roteiro.",
+      "category": "Dúvidas",
+      "title": "Catálogo completo"
+    }
+  ],
+  "products": [
+    {
+      "id": "COM-P-01",
+      "shortcut": "/01combo4",
+      "title": "Combo 4 dias",
+      "price": "R$ 485 por adulto",
+      "text": "🌴 Se vocês têm quatro dias livres, esse roteiro reúne Coqueirinho, Tambaba e Gramame; Praia Bela, Carapibus e Tabatinga; Litoral Norte com Areia Vermelha e Jacaré; e piscinas naturais do Seixas. É uma forma ótima de conhecer paisagens diferentes da Paraíba. Posso conferir as datas?\n\nhttps://www.guimaps.com.br/joao-pessoa/combos/b472ee4c-7daa-4338-b12e-fb47a2dc3629",
+      "url": "https://www.guimaps.com.br/joao-pessoa/combos/b472ee4c-7daa-4338-b12e-fb47a2dc3629",
+      "note": "AVISO: horários conforme maré; quadriciclo não listado. Embarque Seixas por conta do cliente. Vídeo: praias + mirantes + piscinas + Jacaré.",
+      "category": "Combos",
+      "priority": 1
+    },
+    {
+      "id": "COM-P-02",
+      "shortcut": "/02combo3",
+      "title": "Combo 3 dias",
+      "price": "R$ 500 (1), R$ 850 (2), R$ 1.350 (3), R$ 1.700 (4), R$ 2.200 (5), R$ 2.550 (6)",
+      "text": "🏝️ Em três dias, vocês conhecem as praias do Litoral Sul, o Litoral Norte com Areia Vermelha e o Jacaré, e as piscinas naturais. O roteiro anunciado combina também aventura de quadriciclo. Vou conferir o que está incluído e o valor do grupo. Quantas pessoas virão?\n\nhttps://www.guimaps.com.br/joao-pessoa/combos/52d4bf5f-9255-49a6-ba92-84c95ae9dc23",
+      "url": "https://www.guimaps.com.br/joao-pessoa/combos/52d4bf5f-9255-49a6-ba92-84c95ae9dc23",
+      "note": "Validar quadriciclo antes de enviar proposta: anunciado, mas não consta como serviço separado. Maré altera sequência. Confirmar Seixas x Picãozinho; catamarã do Jacaré não presumido.",
+      "category": "Combos",
+      "priority": 2
+    },
+    {
+      "id": "COM-P-03",
+      "shortcut": "/03combo2",
+      "title": "Combo 2 dias",
+      "price": "R$ 350 (1), R$ 440 (2), R$ 680 (3), R$ 850 (4)",
+      "text": "☀️ Para aproveitar dois dias, o combo combina Litoral Sul com as praias de Gramame, Coqueirinho e Tambaba, e piscinas naturais de catamarã. A descrição também anuncia a aventura de quadriciclo. Posso confirmar o valor e as inclusões para vocês?\n\nhttps://www.guimaps.com.br/joao-pessoa/combos/253bb2f3-e336-4851-aef9-37ee5145437a",
+      "url": "https://www.guimaps.com.br/joao-pessoa/combos/253bb2f3-e336-4851-aef9-37ee5145437a",
+      "note": "Validar quadriciclo; lista de serviços tem apenas Sul 1 e Seixas. Não prometer Jacaré: introdução menciona entardecer, mas serviço não aparece. Confirmar destino das piscinas.",
+      "category": "Combos",
+      "priority": 3
+    },
+    {
+      "id": "COM-P-04",
+      "shortcut": "/04sulquadri",
+      "title": "Sul 1 + quadriciclo",
+      "price": "R$ 270 (1), R$ 330 (2)",
+      "text": "🏖️ Um dia de praias e aventura! Conheçam Barra de Gramame, Coqueirinho e Tambaba e façam a rota dos mirantes de quadriciclo, com treinamento e guia. A experiência de quadriciclo dura cerca de 1h30. Quantas pessoas irão?\n\nhttps://www.guimaps.com.br/joao-pessoa/combos/4cd61f3f-e73f-4af0-8643-9f718a68ed07",
+      "url": "https://www.guimaps.com.br/joao-pessoa/combos/4cd61f3f-e73f-4af0-8643-9f718a68ed07",
+      "note": "Quadriciclo consta nos serviços incluídos; 1–2 por máquina; crianças a partir de 7 na garupa segundo descrição dos combos 2/3; validar regra do operador. Embarque Cabo Branco, Tambaú, Manaíra conforme endereço.",
+      "category": "Combos",
+      "priority": 4
+    },
+    {
+      "id": "COM-P-05",
+      "shortcut": "/05seixas",
+      "title": "Piscinas naturais do Seixas",
+      "price": "R$ 120 por pessoa em 19/12",
+      "text": "🐠 Nas piscinas do Seixas, vocês vão de catamarã e podem curtir banho de mar, toboágua, caiaque e boias. Tem bar e banheiros a bordo! O passeio depende da maré. Quais dias vocês estarão aqui?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-catamara-piscinas-naturais-do-seixas-3",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-catamara-piscinas-naturais-do-seixas-3",
+      "note": "Ponto de encontro; descrição 3h30, card 3h: informar aproximadamente 3–3h30. Até 5 anos isentos segundo descrição avulsa; acima valor integral. Sem cooler, bar pago. Validar operação dos atrativos.",
+      "category": "Praias e catamarã",
+      "priority": 5
+    },
+    {
+      "id": "COM-P-06",
+      "shortcut": "/06sul1",
+      "title": "Litoral Sul 1 compartilhado",
+      "price": "R$ 120 por pessoa em 20/12",
+      "text": "🌴 Conheçam Gramame, Tambaba e Coqueirinho em um passeio compartilhado com guia e embarque no hotel conforme região. Há tempo para banho de mar e almoço em Coqueirinho. Quer que eu confira a data?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/litoral-sul-1-praia-do-amor-barra-de-gramame-e-coqueirinho-3",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/litoral-sul-1-praia-do-amor-barra-de-gramame-e-coqueirinho-3",
+      "note": "Adicionais anunciados: buggy mirantes R$350/unidade, quadriciclo R$150/unidade. Confirmar preços; almoço não anunciado incluso. Saída 8h, retorno 16h previstos.",
+      "category": "Praias e catamarã",
+      "priority": 6
+    },
+    {
+      "id": "COM-P-07",
+      "shortcut": "/07norte",
+      "title": "Litoral Norte + Areia Vermelha + Jacaré",
+      "price": "A partir de R$ 170 por pessoa",
+      "text": "🌅 Conheça Cabedelo, Dique, Fortaleza de Santa Catarina, Areia Vermelha e encerre o dia contemplando o pôr do sol no Jacaré. O passeio tem transporte compartilhado e embarque no hotel conforme região. Qual dia prefere?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/litoral-norte-praias-urbanas-ilha-de-areia-vermelha-dique-de-cabedelo-fortaleza-de-santa-catarina-km-0-transamazonica-di-4",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/litoral-norte-praias-urbanas-ilha-de-areia-vermelha-dique-de-cabedelo-fortaleza-de-santa-catarina-km-0-transamazonica-di-4",
+      "note": "Verificar catamarã e ingressos antes de cotar; catamarã do pôr do sol é oferta separada. Maré afeta roteiro.",
+      "category": "Praias e catamarã",
+      "priority": 7
+    },
+    {
+      "id": "COM-P-08",
+      "shortcut": "/08sul2",
+      "title": "Litoral Sul 2",
+      "price": "A partir de R$ 120 por pessoa",
+      "text": "🌊 Para um dia mais tranquilo, o roteiro passa pelo Mirante da Sereia em Carapibus, Tabatinga e Praia Bela, com parada para banho e almoço. É um passeio de van com busca no hotel conforme região. Posso conferir as vagas?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/litoral-sul-2-praia-de-tambaba-praia-de-tabatinga-e-praia-bela-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/litoral-sul-2-praia-de-tambaba-praia-de-tabatinga-e-praia-bela-2",
+      "note": "8h, saída/retorno previstos 8h/16h. Almoço não consta incluso.",
+      "category": "Praias e catamarã",
+      "priority": 8
+    },
+    {
+      "id": "COM-P-09",
+      "shortcut": "/09picaozinho",
+      "title": "Piscinas de Picãozinho",
+      "price": "R$ 100 por pessoa em 19/12",
+      "text": "🐠 Picãozinho é uma experiência de catamarã para curtir as piscinas naturais da orla de João Pessoa, com banho de mar e bar a bordo. O passeio dura cerca de 3h30, conforme maré. Quais dias vocês estarão por aqui?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-piscinas-naturais-picaozinho-3",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-piscinas-naturais-picaozinho-3",
+      "note": "Ponto de encontro; até 5 anos isentos conforme página individual. Diferenciais do card de Picãozinho contradizem os combos quanto a caiaque: confirmar antes de prometer. Sem cooler.",
+      "category": "Praias e catamarã",
+      "priority": 9
+    },
+    {
+      "id": "COM-P-10",
+      "shortcut": "/10areiavermelha",
+      "title": "Catamarã Areia Vermelha",
+      "price": "A partir de R$ 80 por pessoa",
+      "text": "⛵ Na maré baixa, surge uma ilha de areia no meio do mar, com águas rasas para banho e fotos. O passeio de catamarã dura cerca de 3 horas. Qual a data da sua viagem?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-areia-vermelha-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-areia-vermelha-2",
+      "note": "Embarque anunciado Camboinha; sem cooler, bebidas/comida ou pets; bar à parte; verificar maré.",
+      "category": "Praias e catamarã",
+      "priority": 10
+    },
+    {
+      "id": "COM-P-11",
+      "shortcut": "/11jacare",
+      "title": "Catamarã Jacaré",
+      "price": "A partir de R$ 100 por pessoa",
+      "text": "🎷 Que tal assistir ao pôr do sol no Jacaré a bordo de um catamarã, com música e atrações nordestinas? Uma experiência bem especial para fechar o dia. Quer que eu verifique a disponibilidade?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-praia-do-jacare-por-do-sol-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-praia-do-jacare-por-do-sol-2",
+      "note": "Embarque no Jacaré; cerca de 3h; apresentações anunciadas sujeitas a operação.",
+      "category": "Praias e catamarã",
+      "priority": 11
+    },
+    {
+      "id": "COM-P-12",
+      "shortcut": "/12quadri",
+      "title": "Quadriciclo rota dos mirantes",
+      "price": "A partir de R$ 149,90 por veículo",
+      "text": "🛞 Pilote um quadriciclo na rota dos mirantes do Conde: Dedo de Deus, Tartarugas, Castelo da Princesa e Doces Tambaba. Há orientação e acompanhamento, e cabem até duas pessoas por máquina. Quantas pessoas vão participar?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/litoral-sul-quadriciclo-mirante-dedo-de-deus-mirante-das-tartarugas-mirante-do-castelo-da-princesa-shopping-rural-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/litoral-sul-quadriciclo-mirante-dedo-de-deus-mirante-das-tartarugas-mirante-do-castelo-da-princesa-shopping-rural-2",
+      "note": "1h30; ponto de encontro; validar condutor, idade e regras do operador; preço por máquina.",
+      "category": "Aventura",
+      "priority": 12
+    },
+    {
+      "id": "COM-P-13",
+      "shortcut": "/13buggysul",
+      "title": "Buggy Litoral Sul 1",
+      "price": "R$ 780 por veículo em 19/12",
+      "text": "🏖️ Para quem quer conhecer o litoral de buggy, esse roteiro visita Gramame, Coqueirinho e Tambaba, com belas falésias e paradas para fotos. Quantas pessoas fazem parte do grupo?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/litoral-sul-01-buggy-barra-de-gramame-tambaba-coquerinho-praia-do-amor-3",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/litoral-sul-01-buggy-barra-de-gramame-tambaba-coquerinho-praia-do-amor-3",
+      "note": "Busca no hotel conforme região; 6h40; confirmar capacidade, condições e preço por veículo.",
+      "category": "Aventura",
+      "priority": 13
+    },
+    {
+      "id": "COM-P-14",
+      "shortcut": "/14buggynorte",
+      "title": "Buggy Litoral Norte / Lucena",
+      "price": "R$ 849 até 2; R$ 949 (3); R$ 1.049 (4); R$ 1.300 (6, opção 4x4)",
+      "text": "🚙 Descubram Lucena em um roteiro privativo com balsa, Costinha, Caminho de Moisés na maré baixa, encontro dos rios e Igreja da Guia. Quantas pessoas vão passear?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/buggy-litoral-norte-3",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/buggy-litoral-norte-3",
+      "note": "7h; confirmar valores por grupo, preço da balsa/taxas e disponibilidade. Até 4 por buggy segundo página; 6 opção 4x4.",
+      "category": "Aventura",
+      "priority": 14
+    },
+    {
+      "id": "COM-P-15",
+      "shortcut": "/15citytour",
+      "title": "City Tour privativo",
+      "price": "R$ 400 por veículo em 20/12, até 4 na descrição",
+      "text": "🏛️ Um roteiro privativo para conhecer a história, arquitetura e cultura de João Pessoa, com lugares como Hotel Globo, Casa da Pólvora e São Francisco. Quer que eu confira o roteiro e valor para o seu grupo?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/city-tour-centro-historico-centro-cultural-sao-francisco-praca-dos-tres-poderes-museu-da-casa-de-joao-pessoa-lagoa-ponto-3",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/city-tour-centro-historico-centro-cultural-sao-francisco-praca-dos-tres-poderes-museu-da-casa-de-joao-pessoa-lagoa-ponto-3",
+      "note": "Título e descrição divergem sobre Litoral Norte/Jacaré; duração card 3h. Confirmar roteiro exato, ingressos, transporte e capacidade.",
+      "category": "Roteiros especiais",
+      "priority": 15
+    },
+    {
+      "id": "COM-P-16",
+      "shortcut": "/16privativo",
+      "title": "Passeios privativos",
+      "price": "Sob consulta",
+      "text": "🚗 Se vocês preferirem viajar só com o seu grupo, podemos organizar um roteiro privativo com veículo exclusivo e guia, adaptado aos interesses de vocês. Quais lugares gostariam de conhecer?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/passeios-privativos-exclusivos-consulte-seu-roteiro",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/passeios-privativos-exclusivos-consulte-seu-roteiro",
+      "note": "6h no card; datas, roteiro e preço sob consulta.",
+      "category": "Roteiros especiais",
+      "priority": 16
+    },
+    {
+      "id": "COM-P-17",
+      "shortcut": "/17pipa",
+      "title": "Bate e volta para Pipa",
+      "price": "A partir de R$ 138,90 por pessoa",
+      "text": "🪁 Também temos um bate e volta para Pipa, com mirantes, Chapadão, Praia do Amor e tempo livre na vila. É uma opção para quem tem um dia extra de viagem. Quais dias estarão livres?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/praia-de-pipa-rn-4",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/praia-de-pipa-rn-4",
+      "note": "10h; anunciado segundas, quartas e sábados. Lancha, buggy e quadri opcionais à parte; confirmar disponibilidade.",
+      "category": "Roteiros especiais",
+      "priority": 17
+    },
+    {
+      "id": "COM-P-18",
+      "shortcut": "/18cabaceiras",
+      "title": "Cabaceiras",
+      "price": "A partir de R$ 420 por pessoa",
+      "text": "🌵 Conheça a Roliúde Nordestina, seus cenários de cinema e o Lajedo de Pai Mateus, cuja entrada está anunciada como inclusa. Quer que eu confira a saída de terça-feira?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/cabaceiras-roliude-nordestina-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/cabaceiras-roliude-nordestina-2",
+      "note": "Verificar duração total (card 5h), saída anunciada terça, roteiro e ingresso.",
+      "category": "Roteiros especiais",
+      "priority": 18
+    },
+    {
+      "id": "COM-P-19",
+      "shortcut": "/19jetski",
+      "title": "Jetski Areia Vermelha",
+      "price": "A partir de R$ 128 por pessoa",
+      "text": "🌊 Um passeio de jet ski até a ilha saindo de Praia Formosa, em Cabedelo, na garupa com instrutor. É uma experiência curtinha e cheia de emoção! Quer verificar a data?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-jetski-3",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/embarcacao-jetski-3",
+      "note": "20min; maré e disponibilidade; confirmar restrições.",
+      "category": "Aventura",
+      "priority": 19
+    },
+    {
+      "id": "COM-P-20",
+      "shortcut": "/20paramotor",
+      "title": "Paramotor",
+      "price": "A partir de R$ 499,99 por pessoa",
+      "text": "🪂 Que tal ver o Litoral Sul de um ângulo totalmente diferente? O voo de paramotor parte de Coqueirinho e é acompanhado por piloto. Posso verificar as condições para sua data?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/voo-de-paramotor-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/voo-de-paramotor-2",
+      "note": "15min; vento/clima; restrições de saúde/peso a confirmar com operador; card busca no endereço diverge de descrição saída Coqueirinho.",
+      "category": "Aventura",
+      "priority": 20
+    },
+    {
+      "id": "COM-P-21",
+      "shortcut": "/21mergulhopiscinas",
+      "title": "Mergulho em piscinas naturais",
+      "price": "R$ 440 por pessoa em 19/12",
+      "text": "🤿 Descubra as belezas submersas do Seixas ou Picãozinho em uma experiência de mergulho com cerca de 30 minutos na água. A atividade depende da maré. Quer que eu confira os requisitos e horários?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/mergulho-em-piscinas-naturais-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/mergulho-em-piscinas-naturais-2",
+      "note": "Duração total 3h30; requisitos de idade e saúde a confirmar com operador (site 10 anos).",
+      "category": "Mergulho",
+      "priority": 21
+    },
+    {
+      "id": "COM-P-22",
+      "shortcut": "/22carauna",
+      "title": "Mergulho Buraco da Caraúna",
+      "price": "A partir de R$ 550 por pessoa",
+      "text": "🤿 Explore recifes do Seixas numa trilha subaquática, com fendas e paisagens marinhas. São cerca de 40 minutos de mergulho, conforme condições. Quer saber os requisitos?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/combo-mergulho-em-naufragio-historico-queimado-e-alice-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/combo-mergulho-em-naufragio-historico-queimado-e-alice-2",
+      "note": "Total 3h30; idade anunciada a partir de 10; avaliação do operador; URL antiga divergente do título.",
+      "category": "Mergulho",
+      "priority": 22
+    },
+    {
+      "id": "COM-P-23",
+      "shortcut": "/23bicoverde",
+      "title": "Mergulho Fenda do Bico Verde",
+      "price": "A partir de R$ 590 por pessoa",
+      "text": "🐠 Uma trilha subaquática nos recifes de Picãozinho, com aproximadamente 40 minutos de experiência e orientação profissional. Quer que eu confira os requisitos e a data?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/mergulho-nos-recifes-de-picaozinho-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/mergulho-nos-recifes-de-picaozinho-2",
+      "note": "Total 3h30; Tambaú; equipamento e instrução anunciados; fotos confirmar. Idade anunciada 10+.",
+      "category": "Mergulho",
+      "priority": 23
+    },
+    {
+      "id": "COM-P-24",
+      "shortcut": "/24naufragio",
+      "title": "Mergulho em naufrágio histórico",
+      "price": "A partir de R$ 899 por pessoa",
+      "text": "🤿 Para uma experiência diferente, temos mergulho em naufrágio histórico, com equipamento e instrutor credenciado. Quer que eu confirme os requisitos e quais pontos estão disponíveis?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/mergulho-em-naufragio-historico-queimado-ou-alice-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/mergulho-em-naufragio-historico-queimado-ou-alice-2",
+      "note": "Descrição 4–5h total, 30min atividade versus card 1h; confirmar ponto Queimado/Alice, requisitos e segurança.",
+      "category": "Mergulho",
+      "priority": 24
+    },
+    {
+      "id": "COM-P-25",
+      "shortcut": "/25doisnaufragios",
+      "title": "Combo dois naufrágios",
+      "price": "A partir de R$ 1.499 por pessoa",
+      "text": "⚓ Uma experiência de mergulho nos naufrágios históricos Queimado e Alice, com equipamento, acompanhamento e saída embarcada. Posso consultar os pontos e requisitos para a sua data?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/combo-mergulho-naufragio-queimado-e-alice-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/combo-mergulho-naufragio-queimado-e-alice-2",
+      "note": "Descrição menciona um ou dois pontos; não prometer ambos sem confirmar; 4–5h contra card 1h.",
+      "category": "Mergulho",
+      "priority": 25
+    },
+    {
+      "id": "COM-P-26",
+      "shortcut": "/26lancha7sport",
+      "title": "Lancha Sport 195RS até 7",
+      "price": "A partir de R$ 1.599,99 por veículo",
+      "text": "🛥️ Curtam o Litoral Norte numa lancha exclusiva para até 7 pessoas, com marinheiro e combustível, passando por ilhas, rios e praias conforme condições. Quer verificar a data?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/usininha-e-tekinha-7-pessoas-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/usininha-e-tekinha-7-pessoas-2",
+      "note": "7h, churrasqueira/som/cooler, utensílios e equipamento anunciados; comida, bebida, gelo e carvão à parte; kit churrasco opcional.",
+      "category": "Lanchas",
+      "priority": 26
+    },
+    {
+      "id": "COM-P-27",
+      "shortcut": "/27lancha7ventura",
+      "title": "Lancha Ventura 195 até 7",
+      "price": "A partir de R$ 1.599,99 por veículo",
+      "text": "🛥️ A Ventura é uma opção privativa para até 7 pessoas, perfeita para curtir Cabedelo e as paisagens do Rio Paraíba com seu grupo. Qual data vocês preferem?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/lancha-media-litoral-norte-ate-7-pessoas-ventura-195",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/lancha-media-litoral-norte-ate-7-pessoas-ventura-195",
+      "note": "7h; inclusões iguais à Sport; roteiro conforme condições.",
+      "category": "Lanchas",
+      "priority": 27
+    },
+    {
+      "id": "COM-P-28",
+      "shortcut": "/28lancha9",
+      "title": "Lancha Phoenix 235 até 9",
+      "price": "R$ 1.799,99 por veículo em 20/12",
+      "text": "🛥️ Para um grupo de até 9 pessoas, temos uma lancha privativa para aproveitar o Litoral Norte, com marinheiro, som e estrutura de lazer. Quer que eu verifique os valores para a data?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/azurra-9-pessoas-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/azurra-9-pessoas-2",
+      "note": "7h; inclusões e extras como acima; roteiro variável.",
+      "category": "Lanchas",
+      "priority": 28
+    },
+    {
+      "id": "COM-P-29",
+      "shortcut": "/29lancha10",
+      "title": "Lancha até 10",
+      "price": "A partir de R$ 1.999,90 por veículo",
+      "text": "🛥️ Para até 10 pessoas, há uma opção de lancha exclusiva com roteiros em Cabedelo e Rio Paraíba. A viagem é organizada conforme maré e condições. Qual data vocês terão livre?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/lancha-media-litoral-norte-ate-10-pessoas-phanton-260",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/lancha-media-litoral-norte-ate-10-pessoas-phanton-260",
+      "note": "Card Phanton 260, descrição Phoenix 260; validar modelo. 7h; inclusões e extras como Sport.",
+      "category": "Lanchas",
+      "priority": 29
+    },
+    {
+      "id": "COM-P-30",
+      "shortcut": "/30lancha11",
+      "title": "Lancha Focker 275 até 11",
+      "price": "R$ 2.499,99 por veículo em 20/12",
+      "text": "🛥️ A Focker 275 acomoda até 11 pessoas para um dia privativo entre praias, ilhas e rios do Litoral Norte, com marinheiro e combustível. Quer verificar a disponibilidade?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/lancha-media-litoral-norte-ate-11-pessoas-focker-275-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/lancha-media-litoral-norte-ate-11-pessoas-focker-275-2",
+      "note": "7h; inclusões/extra como Sport; confirmar capacidade e embarque.",
+      "category": "Lanchas",
+      "priority": 30
+    },
+    {
+      "id": "COM-P-31",
+      "shortcut": "/31lancha13",
+      "title": "Lancha NX 280 até 13",
+      "price": "R$ 3.199,99 por veículo em 20/12",
+      "text": "🛥️ Para grupos maiores, temos uma NX 280 para até 13 pessoas, com lazer a bordo e roteiro de lancha privativa pelo Litoral Norte. Qual a data desejada?\n\nhttps://www.guimaps.com.br/joao-pessoa/passeios/lancha-media-litoral-norte-ate-13-pessoas-nx-280-2",
+      "url": "https://www.guimaps.com.br/joao-pessoa/passeios/lancha-media-litoral-norte-ate-13-pessoas-nx-280-2",
+      "note": "7h; inclusões/extra como Sport; confirmar capacidade e embarque.",
+      "category": "Lanchas",
+      "priority": 31
+    }
+  ],
+  "audios": [
+    {
+      "shortcut": "/a01combo4",
+      "name": "GM-AUD-COMBO4.ogg",
+      "text": "Esse roteiro de quatro dias é para aproveitar bastante a Paraíba: em dois dias vocês conhecem praias diferentes do Litoral Sul, depois vão até Cabedelo, Areia Vermelha e Jacaré, e ainda têm a experiência de catamarã nas piscinas do Seixas. Organizo as datas de acordo com os horários e a maré.",
+      "kind": "Áudio"
+    },
+    {
+      "shortcut": "/a02combo3",
+      "name": "GM-AUD-COMBO3.ogg",
+      "text": "Em três dias dá para combinar as praias do Litoral Sul, a experiência em Cabedelo com Areia Vermelha e o Jacaré, e as piscinas naturais. A descrição oferece quadriciclo; vou confirmar essa inclusão e a composição ideal para o grupo antes de cotar.",
+      "kind": "Áudio"
+    },
+    {
+      "shortcut": "/a03combo2",
+      "name": "GM-AUD-COMBO2.ogg",
+      "text": "Se vocês têm só dois dias, dá para combinar o Litoral Sul com as piscinas naturais. O anúncio também oferece a rota dos mirantes de quadriciclo, que vou confirmar na proposta. Assim vocês conhecem dois tipos de paisagem sem precisar decidir tudo sozinhos.",
+      "kind": "Áudio"
+    },
+    {
+      "shortcut": "/a04sulquadri",
+      "name": "GM-AUD-SULQUADRI.ogg",
+      "text": "Nesse passeio a gente combina as praias de Gramame, Coqueirinho e Tambaba com a rota dos mirantes. O quadriciclo dura em torno de uma hora e meia, com treinamento e acompanhamento. É uma experiência ótima para quem quer curtir praia e aventura no mesmo dia.",
+      "kind": "Áudio"
+    },
+    {
+      "shortcut": "/a05seixas",
+      "name": "GM-AUD-SEIXAS.ogg",
+      "text": "O Seixas é um passeio de catamarã bem legal para casais, famílias e amigos. Além das piscinas naturais, temos a estrutura com toboágua, caiaque, boias, bar e banheiros. A saída depende da maré, por isso vou olhar os dias da viagem e confirmar a melhor opção disponível.",
+      "kind": "Áudio"
+    },
+    {
+      "shortcut": "/a06sul1",
+      "name": "GM-AUD-SUL1.ogg",
+      "text": "No Litoral Sul 1 vocês vão conhecer o encontro do rio com o mar em Gramame, as paisagens de Tambaba e Coqueirinho, onde tem tempo para banho de mar e almoço. O passeio compartilhado tem guia; vou verificar o embarque de vocês.",
+      "kind": "Áudio"
+    },
+    {
+      "shortcut": "/a07norte",
+      "name": "GM-AUD-NORTE.ogg",
+      "text": "O Litoral Norte é muito interessante porque mistura história de Cabedelo, paisagens do rio e do mar, a ilha de Areia Vermelha e aquele entardecer no Jacaré. A ordem e os horários dependem da maré. Vou confirmar o que está incluído na opção escolhida.",
+      "kind": "Áudio"
+    },
+    {
+      "shortcut": "/a08sul2",
+      "name": "GM-AUD-SUL2.ogg",
+      "text": "O Litoral Sul 2 tem praias diferentes: Carapibus, Tabatinga e Praia Bela. É ótimo para um dia de contemplação, banho e descanso em outra parte do litoral.",
+      "kind": "Áudio"
+    },
+    {
+      "shortcut": "/a09mare",
+      "name": "GM-AUD-MARE.ogg",
+      "text": "Os passeios de piscinas são organizados em função da maré e das condições do dia. A gente confere o calendário da sua viagem antes de confirmar, para escolher o melhor momento possível.",
+      "kind": "Áudio"
+    }
+  ],
+  "prices": [
+    [
+      "Adultos",
+      "4 dias",
+      "3 dias",
+      "2 dias",
+      "Sul 1 + quadriciclo"
+    ],
+    [
+      "1",
+      "R$ 485",
+      "R$ 500",
+      "R$ 350",
+      "R$ 270"
+    ],
+    [
+      "2",
+      "R$ 970",
+      "R$ 850",
+      "R$ 440",
+      "R$ 330"
+    ],
+    [
+      "3",
+      "R$ 1.455",
+      "R$ 1.350",
+      "R$ 680",
+      "Consultar"
+    ],
+    [
+      "4",
+      "R$ 1.940",
+      "R$ 1.700",
+      "R$ 850",
+      "Consultar"
+    ],
+    [
+      "5",
+      "R$ 2.425",
+      "R$ 2.200",
+      "Consultar",
+      "Consultar"
+    ],
+    [
+      "6",
+      "R$ 2.910",
+      "R$ 2.550",
+      "Consultar",
+      "Consultar"
+    ]
+  ],
+  "flow": "Atendimento em 6 passos\n1. Acolher com nome, apresentação e confiança. Responder ao interesse inicial antes de sugerir outros produtos.\n2. Descobrir datas de chegada/saída e quantos dias efetivamente livres para passeio; depois adultos, crianças/idades, hospedagem, interesses e restrições.\n3. Recomendar um combo adequado aos dias e ao perfil, não bombardear o cliente com todo o catálogo. Se preferir individual, respeitar.\n4. Mostrar uma experiência real com vídeo curto, áudio explicativo se útil, link oficial e uma pergunta.\n5. Conferir preço, unidade de cobrança, quantidade/idades, disponibilidade, maré, inclusão/extra, embarque e condições; enviar orçamento simples.\n6. Confirmar dados mínimos, enviar instrução/link de pagamento oficial, explicar confirmação e voucher; registrar no CRM e agendar a próxima ação.\n\n**Ordem prioritária:** 4 dias → 3 dias → 2 dias → Litoral Sul 1 + quadriciclo → Seixas → Litoral Sul 1, Norte, Sul 2, Picãozinho, Areia Vermelha e demais experiências conforme perfil. Não forçar o maior pacote se não couber no tempo, orçamento ou restrições. Priorizar quatro dias para quem tem tempo e quer variedade; destacar aventura nos combos 2/3 dias. Se a pessoa pedir apenas piscinas, informar sobre o passeio e perguntar as datas; somente depois oferecer combo.\n\n**Tom:** cordial, poucas perguntas, 1–2 mensagens curtas, 1 CTA por mensagem, emojis moderados, sem urgência falsa. Nunca prometer previsão de maré, vaga ou desconto sem evidência."
+}
