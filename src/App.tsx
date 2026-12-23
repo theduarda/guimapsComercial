@@ -6,6 +6,7 @@ import {
   Compass,
   DollarSign,
   KanbanSquare,
+  LogOut,
   NotebookPen,
   X,
 } from 'lucide-react';
@@ -56,6 +57,7 @@ import {
   saveGuideCards,
 } from './lib/guideCardsStore';
 import { CloudModal } from './components/CloudModal';
+import { AuthScreen } from './components/AuthScreen';
 import { SalesGuideView } from './components/SalesGuideView';
 import { ServiceGuideView } from './components/ServiceGuideView';
 import {
@@ -80,6 +82,14 @@ export default function App() {
   // Supabase state
   const [cloudConfigured, setCloudConfigured] = useState(() => !!getActiveSupabaseConfig());
   const [session, setSession] = useState<Session | null>(null);
+  const [authChecked, setAuthChecked] = useState(() => !getActiveSupabaseConfig());
+  const [skipAuth, setSkipAuth] = useState(() => {
+    try {
+      return sessionStorage.getItem('guimaps-skip-auth') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [cloudModalOpen, setCloudModalOpen] = useState(false);
 
   // Modals
@@ -102,12 +112,12 @@ export default function App() {
   const user: UserIdentity = useMemo(() => {
     if (isCloud && session?.user) {
       const metaName =
-        (session.user.user_metadata?.name as string | undefined) ||
+        (session.user.user_metadata?.name as string | undefined)?.trim() ||
         session.user.email?.split('@')[0] ||
         'Vendedor';
       return {
         id: session.user.id,
-        name: prefs.seller || metaName,
+        name: metaName,
         email: session.user.email,
         isCloud: true,
       };
@@ -134,16 +144,30 @@ export default function App() {
     const sb = getSupabaseClient();
     if (!sb) {
       setSession(null);
+      setAuthChecked(true);
       return;
     }
     let mounted = true;
+    setAuthChecked(false);
     sb.auth.getSession().then(({ data }) => {
-      if (mounted) setSession(data.session ?? null);
+      if (!mounted) return;
+      setSession(data.session ?? null);
+      setAuthChecked(true);
     });
     const {
       data: { subscription },
     } = sb.auth.onAuthStateChange((_event, nextSession) => {
-      if (mounted) setSession(nextSession);
+      if (!mounted) return;
+      setSession(nextSession);
+      setAuthChecked(true);
+      if (nextSession) {
+        setSkipAuth(false);
+        try {
+          sessionStorage.removeItem('guimaps-skip-auth');
+        } catch {
+          // ignore
+        }
+      }
     });
     return () => {
       mounted = false;
@@ -246,14 +270,18 @@ export default function App() {
   );
 
   // Manual message copy/edit helpers
+  const activeSellerName = useMemo(
+    () => (isCloud ? user.name : prefs.seller.trim()),
+    [isCloud, user.name, prefs.seller]
+  );
+
   const personalize = useCallback(
     (r: ReplyItem) => {
-      const seller = prefs.seller.trim();
-      return r.id === 'COM-QR-001' && seller
-        ? r.text.replaceAll('[NOME]', seller)
+      return r.id === 'COM-QR-001' && activeSellerName
+        ? r.text.replaceAll('[NOME]', activeSellerName)
         : r.text;
     },
-    [prefs.seller]
+    [activeSellerName]
   );
 
   const handleCopyText = useCallback(
@@ -576,10 +604,9 @@ export default function App() {
 
   const personalizeGuideText = useCallback(
     (card: GuideCardItem) => {
-      const seller = prefs.seller.trim();
-      return seller ? card.text.replaceAll('[NOME]', seller) : card.text;
+      return activeSellerName ? card.text.replaceAll('[NOME]', activeSellerName) : card.text;
     },
-    [prefs.seller]
+    [activeSellerName]
   );
 
   const handleCopyGuideCard = useCallback(
@@ -636,16 +663,32 @@ export default function App() {
     return null;
   };
 
-  const handleSignUp = async (name: string, email: string, password: string) => {
+  const handleSignUpWithDetails = async (
+    name: string,
+    email: string,
+    password: string
+  ): Promise<{ error: string | null; needsConfirmation?: boolean }> => {
     const sb = getSupabaseClient();
-    if (!sb) return 'Supabase não configurado.';
-    const { error } = await sb.auth.signUp({
+    if (!sb) return { error: 'Supabase não configurado.' };
+    const { data, error } = await sb.auth.signUp({
       email,
       password,
       options: { data: { name } },
     });
-    if (error) return error.message;
-    showToast('Conta criada! Se necessário, confirme seu e-mail para entrar.');
+    if (error) return { error: error.message };
+    if (data.session) {
+      showToast(`Bem-vindo(a), ${name}!`);
+      return { error: null, needsConfirmation: false };
+    }
+    return { error: null, needsConfirmation: true };
+  };
+
+  const handleSignUp = async (name: string, email: string, password: string) => {
+    const res = await handleSignUpWithDetails(name, email, password);
+    if (res.error) return res.error;
+    if (res.needsConfirmation) {
+      showToast('Conta criada! Se necessário, confirme seu e-mail para entrar.');
+    }
     return null;
   };
 
@@ -653,6 +696,12 @@ export default function App() {
     const sb = getSupabaseClient();
     if (sb) await sb.auth.signOut();
     setSession(null);
+    setSkipAuth(false);
+    try {
+      sessionStorage.removeItem('guimaps-skip-auth');
+    } catch {
+      // ignore
+    }
     showToast('Você saiu da conta na nuvem.');
   };
 
@@ -729,6 +778,38 @@ export default function App() {
     setPage(next);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
+
+  if (cloudConfigured && !authChecked) {
+    return (
+      <div className="authPage">
+        <div className="authCard" style={{ textAlign: 'center', padding: '38px 28px' }}>
+          <div className="brandLogo authLogo" style={{ margin: '0 auto 6px' }}>
+            <img src="./guimaps-logo.webp" alt="Guimaps" />
+          </div>
+          <p className="muted" style={{ margin: 0 }}>
+            Verificando seu acesso...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (cloudConfigured && !session && !skipAuth) {
+    return (
+      <AuthScreen
+        onSignIn={handleSignIn}
+        onSignUp={handleSignUpWithDetails}
+        onContinueOffline={() => {
+          setSkipAuth(true);
+          try {
+            sessionStorage.setItem('guimaps-skip-auth', '1');
+          } catch {
+            // ignore
+          }
+        }}
+      />
+    );
+  }
 
   return (
     <div className="shell">
@@ -807,18 +888,28 @@ export default function App() {
             >
               <span className={`statusDot ${isCloud ? 'cloud' : ''}`} />
               <span className="hideMobile">
-                {isCloud ? 'Nuvem ativa' : 'Modo local'}
+                {isCloud ? 'Nuvem ativa' : 'Entrar / Nuvem'}
               </span>
             </button>
             <button
               className="outline small"
               onClick={() => {
-                setProfileDraft(prefs.seller);
+                setProfileDraft(activeSellerName);
                 setProfileOpen(true);
               }}
             >
-              {prefs.seller ? `Vendedor: ${prefs.seller}` : 'Definir vendedor'}
+              {activeSellerName ? `Perfil: ${activeSellerName}` : 'Definir vendedor'}
             </button>
+            {isCloud && (
+              <button
+                className="ghost small"
+                onClick={handleSignOut}
+                title="Sair da conta"
+                aria-label="Sair da conta"
+              >
+                <LogOut size={15} />
+              </button>
+            )}
           </div>
         </header>
 
@@ -944,11 +1035,28 @@ export default function App() {
               no modo local.
             </p>
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                updatePrefs({ ...prefs, seller: profileDraft.trim() });
+                const nextName = profileDraft.trim();
+                if (isCloud) {
+                  const sb = getSupabaseClient();
+                  if (sb && nextName) {
+                    const { data, error } = await sb.auth.updateUser({
+                      data: { name: nextName },
+                    });
+                    if (error) {
+                      showToast('Erro ao atualizar nome no perfil.');
+                      return;
+                    }
+                    if (data.user) {
+                      setSession((prev) => (prev ? { ...prev, user: data.user! } : prev));
+                    }
+                  }
+                } else {
+                  updatePrefs({ ...prefs, seller: nextName });
+                }
                 setProfileOpen(false);
-                showToast('Identificação atualizada.');
+                showToast('Perfil atualizado.');
               }}
             >
               <div className="field">
