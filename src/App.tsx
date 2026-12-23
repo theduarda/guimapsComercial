@@ -692,6 +692,16 @@ export default function App() {
     return null;
   };
 
+  const handleResendConfirmation = async (email: string): Promise<string | null> => {
+    const sb = getSupabaseClient();
+    if (!sb) return 'Supabase não configurado.';
+    const { error } = await sb.auth.resend({
+      type: 'signup',
+      email,
+    });
+    return error ? error.message : null;
+  };
+
   const handleSignOut = async () => {
     const sb = getSupabaseClient();
     if (sb) await sb.auth.signOut();
@@ -799,6 +809,7 @@ export default function App() {
       <AuthScreen
         onSignIn={handleSignIn}
         onSignUp={handleSignUpWithDetails}
+        onResendConfirmation={handleResendConfirmation}
         onContinueOffline={() => {
           setSkipAuth(true);
           try {

@@ -1330,6 +1330,68 @@ tbody tr:hover { background: #fffaf6; }
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
+.authConfirmCard {
+  text-align: center;
+  padding: 28px 28px 22px;
+}
+.authMailBadge {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff0e3, #ffd8b5);
+  color: var(--orange);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px #c8501324;
+}
+.authConfirmTitle {
+  margin: 0 0 6px;
+  font-size: 24px;
+  letter-spacing: -.5px;
+  color: var(--ink);
+}
+.authConfirmLead {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.authEmailPill {
+  display: inline-block;
+  background: #fff5ed;
+  border: 1px solid #ffd5b5;
+  color: #a43b00;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.authStepsBox {
+  text-align: left;
+  background: #fffaf5;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px 13px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #4b3a2e;
+}
+.authStepsBox ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.authStepsBox li {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.authConfirmActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 @media (max-width: 480px) {
   .authCard { padding: 22px 18px 20px; }
 }

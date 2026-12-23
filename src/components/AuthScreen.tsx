@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Lock, LogIn, UserPlus } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Lock, LogIn, MailCheck, RefreshCw, UserPlus } from 'lucide-react';
 
 interface AuthScreenProps {
   onSignIn: (email: string, password: string) => Promise<string | null>;
@@ -8,26 +8,37 @@ interface AuthScreenProps {
     email: string,
     password: string
   ) => Promise<{ error: string | null; needsConfirmation?: boolean }>;
+  onResendConfirmation: (email: string) => Promise<string | null>;
   onContinueOffline: () => void;
 }
 
 export function AuthScreen({
   onSignIn,
   onSignUp,
+  onResendConfirmation,
   onContinueOffline,
 }: AuthScreenProps) {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [info, setInfo] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const [resending, setResending] = useState(false);
+  const [resendMsg, setResendMsg] = useState('');
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const t = window.setTimeout(() => setResendCooldown((v) => v - 1), 1000);
+    return () => window.clearTimeout(t);
+  }, [resendCooldown]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
-    setInfo('');
     setLoading(true);
     try {
       if (mode === 'login') {
@@ -38,20 +49,134 @@ export function AuthScreen({
           setError('Informe seu nome para identificar seu perfil.');
           return;
         }
-        const res = await onSignUp(name.trim(), email.trim(), password);
+        const cleanEmail = email.trim();
+        const res = await onSignUp(name.trim(), cleanEmail, password);
         if (res.error) {
           setError(translateAuthError(res.error));
         } else if (res.needsConfirmation) {
-          setInfo(
-            'Conta criada! Confira seu e-mail para confirmar o cadastro e depois clique em Entrar.'
-          );
-          setMode('login');
+          setConfirmEmail(cleanEmail);
           setPassword('');
+          setResendMsg('');
+          setResendCooldown(30);
         }
       }
     } finally {
       setLoading(false);
     }
+  }
+
+  async function handleResend() {
+    if (!confirmEmail || resending || resendCooldown > 0) return;
+    setResending(true);
+    setResendMsg('');
+    try {
+      const err = await onResendConfirmation(confirmEmail);
+      if (err) {
+        setResendMsg(`Erro ao reenviar: ${translateAuthError(err)}`);
+      } else {
+        setResendMsg('E-mail de confirmação reenviado! Confira sua caixa de entrada.');
+        setResendCooldown(45);
+      }
+    } finally {
+      setResending(false);
+    }
+  }
+
+  // Tela dedicada de verificação de e-mail
+  if (confirmEmail) {
+    return (
+      <div className="authPage">
+        <div className="authCard authConfirmCard">
+          <div className="authBrand" style={{ marginBottom: 14 }}>
+            <div className="brandLogo authLogo">
+              <img src="./guimaps-logo.webp" alt="Guimaps" />
+            </div>
+          </div>
+
+          <div className="authMailBadge" aria-hidden="true">
+            <MailCheck size={32} />
+          </div>
+
+          <h1 className="authConfirmTitle">Confirme seu e-mail</h1>
+          <p className="authConfirmLead">
+            Enviamos um link de verificação para:
+          </p>
+          <div className="authEmailPill">{confirmEmail}</div>
+
+          <div className="authStepsBox">
+            <ol>
+              <li>
+                Abra sua caixa de entrada (se não aparecer, confira a pasta{' '}
+                <strong>Spam</strong> ou <strong>Lixo eletrônico</strong>).
+              </li>
+              <li>Clique no link de confirmação enviado no e-mail.</li>
+              <li>Volte para esta página e entre com seu e-mail e senha.</li>
+            </ol>
+          </div>
+
+          {resendMsg && (
+            <div
+              className={resendMsg.startsWith('Erro') ? 'warn' : 'tip'}
+              style={{
+                marginBottom: 12,
+                textAlign: 'left',
+                ...(resendMsg.startsWith('Erro')
+                  ? { background: 'var(--red-bg)', color: 'var(--red)' }
+                  : {}),
+              }}
+            >
+              {resendMsg}
+            </div>
+          )}
+
+          <div className="authConfirmActions">
+            <button
+              type="button"
+              className="primary"
+              style={{ width: '100%', minHeight: 44 }}
+              onClick={() => {
+                setEmail(confirmEmail);
+                setConfirmEmail(null);
+                setMode('login');
+                setError('');
+              }}
+            >
+              <LogIn size={16} /> Já confirmei, ir para o login
+            </button>
+
+            <button
+              type="button"
+              className="outline"
+              style={{ width: '100%', minHeight: 42 }}
+              disabled={resending || resendCooldown > 0}
+              onClick={handleResend}
+            >
+              <RefreshCw size={15} />{' '}
+              {resending
+                ? 'Reenviando...'
+                : resendCooldown > 0
+                ? `Reenviar e-mail (${resendCooldown}s)`
+                : 'Reenviar e-mail de confirmação'}
+            </button>
+          </div>
+
+          <div className="authFoot">
+            <button
+              type="button"
+              className="ghost small"
+              style={{ color: 'var(--muted)' }}
+              onClick={() => {
+                setConfirmEmail(null);
+                setMode('signup');
+                setResendMsg('');
+              }}
+            >
+              <ArrowLeft size={14} /> Usar outro e-mail
+            </button>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -77,7 +202,6 @@ export function AuthScreen({
             onClick={() => {
               setMode('login');
               setError('');
-              setInfo('');
             }}
           >
             <LogIn size={15} /> Entrar
@@ -90,7 +214,6 @@ export function AuthScreen({
             onClick={() => {
               setMode('signup');
               setError('');
-              setInfo('');
             }}
           >
             <UserPlus size={15} /> Criar conta
@@ -151,12 +274,6 @@ export function AuthScreen({
             </div>
           )}
 
-          {info && (
-            <div className="tip" style={{ marginBottom: 12 }}>
-              {info}
-            </div>
-          )}
-
           <button
             type="submit"
             className="primary"
@@ -172,7 +289,10 @@ export function AuthScreen({
         </form>
 
         <div className="authFoot">
-          <div className="tiny muted" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}>
+          <div
+            className="tiny muted"
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}
+          >
             <Lock size={12} /> Seu login fica salvo automaticamente neste navegador.
           </div>
           <button
