@@ -278,8 +278,8 @@ export function CloudModal({
               .<br />
               2. Execute o arquivo <code>supabase/schema.sql</code> no <strong>SQL Editor</strong>{' '}
               do painel.<br />
-              3. Cole abaixo a <strong>Project URL</strong> e a <strong>anon public key</strong>{' '}
-              (em <em>Project Settings → API</em>).
+              3. Cole abaixo a <strong>Project URL</strong> (sem <code>/rest/v1/</code>) e a{' '}
+              <strong>publishable / anon key</strong> (em <em>Project Settings → API Keys</em>).
             </p>
 
             {envCfg ? (
@@ -300,12 +300,12 @@ export function CloudModal({
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor="sb-key">Anon Public Key</label>
+                  <label htmlFor="sb-key">Publishable / Anon Public Key</label>
                   <input
                     id="sb-key"
                     value={anonKey}
                     onChange={(e) => setAnonKey(e.target.value)}
-                    placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+                    placeholder="sb_publishable_... ou eyJhbGciOi..."
                   />
                 </div>
                 {cfgError && (

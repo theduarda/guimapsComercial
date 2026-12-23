@@ -3,8 +3,15 @@ import type { SupabaseConfig } from '../types';
 
 const CONFIG_KEY = 'guimaps-supabase-config-v1';
 
+function normalizeSupabaseUrl(raw: string): string {
+  return raw
+    .trim()
+    .replace(/\/rest\/v1\/?$/i, '')
+    .replace(/\/+$/, '');
+}
+
 export function getEnvSupabaseConfig(): SupabaseConfig | null {
-  const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
+  const url = normalizeSupabaseUrl((import.meta.env.VITE_SUPABASE_URL as string | undefined) || '');
   const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
   if (url && anonKey) return { url, anonKey };
   return null;
@@ -16,7 +23,10 @@ export function getSavedSupabaseConfig(): SupabaseConfig | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<SupabaseConfig>;
     if (parsed.url?.trim() && parsed.anonKey?.trim()) {
-      return { url: parsed.url.trim(), anonKey: parsed.anonKey.trim() };
+      return {
+        url: normalizeSupabaseUrl(parsed.url),
+        anonKey: parsed.anonKey.trim(),
+      };
     }
   } catch {
     // ignore storage errors
@@ -31,7 +41,10 @@ export function saveSupabaseConfig(config: SupabaseConfig | null): void {
     } else {
       localStorage.setItem(
         CONFIG_KEY,
-        JSON.stringify({ url: config.url.trim(), anonKey: config.anonKey.trim() })
+        JSON.stringify({
+          url: normalizeSupabaseUrl(config.url),
+          anonKey: config.anonKey.trim(),
+        })
       );
     }
   } catch {

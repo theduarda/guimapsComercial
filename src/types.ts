@@ -1,4 +1,4 @@
-export type PageKey = 'board' | 'notes' | 'library' | 'guide' | 'prices' | 'audio';
+export type PageKey = 'board' | 'notes' | 'sales-guide' | 'guide' | 'prices' | 'audio';
 
 export interface ReplyItem {
   id: string;
@@ -78,6 +78,27 @@ export interface UserIdentity {
   name: string;
   email?: string;
   isCloud: boolean;
+}
+
+export type GuideStageId =
+  | 'acolher'
+  | 'qualificar'
+  | 'recomendar'
+  | 'despertar'
+  | 'orcar'
+  | 'fechar';
+
+export interface GuideCardItem {
+  id: string;
+  stage: GuideStageId;
+  shortcut: string;
+  title: string;
+  text: string;
+  category?: string;
+  priority?: number;
+  price?: string;
+  url?: string;
+  note?: string;
 }
 
 export interface LocalPreferences {

@@ -3,15 +3,16 @@ import type { Session } from '@supabase/supabase-js';
 import {
   AudioLines,
   BookOpen,
+  Compass,
   DollarSign,
   KanbanSquare,
-  Mail,
   NotebookPen,
   X,
 } from 'lucide-react';
 import rawData from './data/manualData.json';
 import type {
   AudioItem,
+  GuideCardItem,
   KanbanCard,
   KanbanColumn,
   ManualData,
@@ -49,12 +50,17 @@ import {
 } from './lib/utils';
 import { KanbanView } from './components/KanbanView';
 import { NotesView } from './components/NotesView';
+import {
+  buildDefaultGuideCards,
+  loadGuideCards,
+  saveGuideCards,
+} from './lib/guideCardsStore';
 import { CloudModal } from './components/CloudModal';
+import { SalesGuideView } from './components/SalesGuideView';
+import { ServiceGuideView } from './components/ServiceGuideView';
 import {
   AudioView,
   EditMessageModal,
-  GuideView,
-  LibraryView,
   PricesView,
 } from './components/ManualViews';
 
@@ -114,9 +120,10 @@ export default function App() {
     };
   }, [isCloud, session, prefs.seller]);
 
-  // Board & Notes state
+  // Board, Notes & Guide Cards state
   const [columns, setColumns] = useState<KanbanColumn[]>(() => loadLocalBoard().columns);
   const [cards, setCards] = useState<KanbanCard[]>(() => loadLocalBoard().cards);
+  const [guideCards, setGuideCards] = useState<GuideCardItem[]>(() => loadGuideCards(DATA));
   const [notes, setNotes] = useState<NoteItem[]>(() => {
     const p = loadLocalPrefs();
     return loadLocalNotes(slugifyOwnerId(p.seller), p.seller || 'Você');
@@ -536,6 +543,81 @@ export default function App() {
     [isCloud, notes, persistLocalNotes, refreshCloudData, showToast]
   );
 
+  // ---------- Guide Cards Actions ----------
+  const handleSaveGuideCard = useCallback(
+    (card: GuideCardItem) => {
+      const exists = guideCards.some((c) => c.id === card.id);
+      const next = exists
+        ? guideCards.map((c) => (c.id === card.id ? card : c))
+        : [card, ...guideCards];
+      setGuideCards(next);
+      saveGuideCards(next);
+      showToast(exists ? 'Card atualizado no guia.' : 'Novo card adicionado ao guia.');
+    },
+    [guideCards, showToast]
+  );
+
+  const handleDeleteGuideCard = useCallback(
+    (id: string) => {
+      const next = guideCards.filter((c) => c.id !== id);
+      setGuideCards(next);
+      saveGuideCards(next);
+      showToast('Card excluído do guia.');
+    },
+    [guideCards, showToast]
+  );
+
+  const handleResetGuideCards = useCallback(() => {
+    const defaults = buildDefaultGuideCards(DATA);
+    setGuideCards(defaults);
+    saveGuideCards(defaults);
+    showToast('Guia de atendimento restaurado ao padrão.');
+  }, [showToast]);
+
+  const personalizeGuideText = useCallback(
+    (card: GuideCardItem) => {
+      const seller = prefs.seller.trim();
+      return seller ? card.text.replaceAll('[NOME]', seller) : card.text;
+    },
+    [prefs.seller]
+  );
+
+  const handleCopyGuideCard = useCallback(
+    async (card: GuideCardItem) => {
+      const text = personalizeGuideText(card);
+      if (placeholders(text).length > 0) {
+        setEditingItem({
+          title: card.title,
+          shortcut: card.shortcut,
+          baseText: text,
+          originalText: card.text,
+        });
+        return;
+      }
+      if (!(await handleCopyText(text))) {
+        setEditingItem({
+          title: card.title,
+          shortcut: card.shortcut,
+          baseText: text,
+          originalText: card.text,
+        });
+      }
+    },
+    [personalizeGuideText, handleCopyText]
+  );
+
+  const handlePersonalizeGuideCard = useCallback(
+    (card: GuideCardItem) => {
+      setEditingItem({
+        title: card.title,
+        shortcut: card.shortcut,
+        baseText: personalizeGuideText(card),
+        originalText: card.text,
+      });
+    },
+    [personalizeGuideText]
+  );
+
   // ---------- Cloud Auth / Backup Actions ----------
   const handleSaveConfig = async (cfg: SupabaseConfig | null) => {
     saveSupabaseConfig(cfg);
@@ -577,11 +659,12 @@ export default function App() {
   const handleExportBackup = () => {
     const payload = {
       app: 'guimaps-comercial',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       columns,
       cards,
       notes,
+      guideCards,
     };
     downloadFile(
       `guimaps-backup-${new Date().toISOString().slice(0, 10)}.json`,
@@ -607,6 +690,10 @@ export default function App() {
       setNotes(parsed.notes);
       persistLocalBoard(parsed.columns, parsed.cards);
       persistLocalNotes(parsed.notes);
+      if (Array.isArray(parsed.guideCards)) {
+        setGuideCards(parsed.guideCards);
+        saveGuideCards(parsed.guideCards);
+      }
       showToast('Backup importado com sucesso!');
     } catch {
       showToast('Não foi possível ler o arquivo JSON.');
@@ -623,14 +710,14 @@ export default function App() {
     { key: 'notes', label: 'Bloco de notas', icon: NotebookPen, count: visibleNoteCount },
   ];
 
-  const manualMenu: { key: PageKey; label: string; icon: typeof Mail; count?: number }[] = [
+  const manualMenu: { key: PageKey; label: string; icon: typeof BookOpen; count?: number }[] = [
+    { key: 'sales-guide', label: 'Guia de Vendas', icon: Compass },
     {
-      key: 'library',
-      label: 'Respostas rápidas',
-      icon: Mail,
-      count: DATA.general.length + DATA.products.length,
+      key: 'guide',
+      label: 'Guia de atendimento',
+      icon: BookOpen,
+      count: guideCards.length,
     },
-    { key: 'guide', label: 'Guia de atendimento', icon: BookOpen },
     { key: 'prices', label: 'Combos e valores', icon: DollarSign },
     { key: 'audio', label: 'Roteiros de áudio', icon: AudioLines, count: DATA.audios.length },
   ];
@@ -776,23 +863,33 @@ export default function App() {
             />
           )}
 
-          {page === 'library' && (
-            <LibraryView
+          {page === 'sales-guide' && (
+            <SalesGuideView
               data={DATA}
-              favorites={prefs.favorites}
-              onToggleFav={handleToggleFav}
-              onCopy={handleCopyReply}
-              onEdit={handleEditReply}
               onCopyLink={handleCopyLink}
-              onGoGuide={() => navigate('guide')}
+              onCopyText={handleCopyText}
+              onPersonalize={(title, text, shortcut) =>
+                setEditingItem({
+                  title,
+                  shortcut,
+                  baseText: text,
+                  originalText: text,
+                })
+              }
             />
           )}
 
           {page === 'guide' && (
-            <GuideView
-              data={DATA}
-              onCopy={handleCopyReply}
-              onEdit={handleEditReply}
+            <ServiceGuideView
+              cards={guideCards}
+              favorites={prefs.favorites}
+              onToggleFav={handleToggleFav}
+              onSaveCard={handleSaveGuideCard}
+              onDeleteCard={handleDeleteGuideCard}
+              onResetDefaults={handleResetGuideCards}
+              onCopyCard={handleCopyGuideCard}
+              onPersonalizeCard={handlePersonalizeGuideCard}
+              onCopyLink={handleCopyLink}
             />
           )}
 
